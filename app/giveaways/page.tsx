@@ -26,6 +26,23 @@ type Card = {
 const CARDS: Card[] = [
   {
     status: "open",
+    artist: "aespa · Stray Kids · BTS",
+    tour: { en: "Monthly Photocard Drop", es: "Drop Mensual de Photocards" },
+    img: "/giveaway/aespa.jpg",
+    accent: "var(--lavender)",
+    blurb: {
+      en: "Two winners every month win a real photocard pulled from our mixed box of aespa, Stray Kids, and BTS cards. Sign up to be entered in the monthly draw.",
+      es: "Dos ganadores cada mes se llevan una photocard real sacada de nuestra caja mixta de cartas de aespa, Stray Kids y BTS. Regístrate para entrar en el sorteo mensual.",
+    },
+    when: { en: "2 winners drawn every month", es: "2 ganadores cada mes" },
+    where: { en: "Shipped worldwide", es: "Envío a todo el mundo" },
+    actions: [
+      { label: { en: "Sign up to enter", es: "Regístrate para entrar" }, href: "/signup", primary: true },
+      { label: { en: "How it works", es: "Cómo funciona" }, href: "/how-it-works" },
+    ],
+  },
+  {
+    status: "open",
     artist: "???",
     tour: { en: "Mystery Concert Drop", es: "Drop de Concierto Misterioso" },
     img: null,
