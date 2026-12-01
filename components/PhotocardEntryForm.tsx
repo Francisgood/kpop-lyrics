@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { T, useT } from "@/components/LangProvider";
 
 /**
@@ -73,10 +74,11 @@ export default function PhotocardEntryForm() {
         {state === "saving" ? <T en="Entering…" es="Participando…" /> : <T en="ENTER THE GIVEAWAY" es="PARTICIPAR EN EL SORTEO" />}
       </button>
       <p style={{ fontSize: "0.72rem", color: "var(--ink-faint)", textAlign: "center", lineHeight: 1.6, margin: 0 }}>
-        <T
-          en="By entering you join the Aegyo Arena newsletter and agree to the entry rules above. No purchase necessary. Unsubscribe anytime."
-          es="Al participar te unes al boletín de Aegyo Arena y aceptas las reglas de participación de arriba. No es necesario comprar. Cancela cuando quieras."
-        />
+        <T en="By entering you join the Aegyo Arena newsletter and agree to the " es="Al participar te unes al boletín de Aegyo Arena y aceptas las " />
+        <Link href="/photocard-giveaway-rules" style={{ color: "var(--ink-dim)", textDecoration: "underline" }}>
+          <T en="Official Rules" es="Reglas Oficiales" />
+        </Link>
+        <T en=". No purchase necessary. Unsubscribe anytime." es=". No es necesario comprar. Cancela cuando quieras." />
       </p>
     </form>
   );

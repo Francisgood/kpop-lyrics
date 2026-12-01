@@ -68,6 +68,9 @@ export default function PhotocardGiveawayPage() {
               </li>
             ))}
           </ol>
+          <Link href="/photocard-giveaway-rules" style={{ display: "inline-block", marginTop: 18, fontSize: "0.85rem", fontWeight: 700, color: "var(--sakura)", textDecoration: "none" }}>
+            <T en="Read the full Official Rules →" es="Lee las Reglas Oficiales completas →" />
+          </Link>
         </div>
       </section>
 

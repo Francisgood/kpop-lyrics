@@ -63,6 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/bts-giveaway", 0.7, "weekly"),
     entry("/bts-giveaway/draw", 0.6, "daily"),
     entry("/photocard-giveaway", 0.7, "weekly"),
+    entry("/photocard-giveaway-rules", 0.3, "yearly"),
     entry("/leaderboard", 0.5, "daily"),
     entry("/contribute", 0.5, "monthly"),
     entry("/how-it-works", 0.6, "monthly"),
