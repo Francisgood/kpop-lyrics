@@ -37,8 +37,7 @@ const CARDS: Card[] = [
     when: { en: "2 winners drawn every month", es: "2 ganadores cada mes" },
     where: { en: "Shipped worldwide", es: "Envío a todo el mundo" },
     actions: [
-      { label: { en: "Sign up to enter", es: "Regístrate para entrar" }, href: "/signup", primary: true },
-      { label: { en: "How it works", es: "Cómo funciona" }, href: "/how-it-works" },
+      { label: { en: "Enter the giveaway", es: "Participa en el sorteo" }, href: "/photocard-giveaway", primary: true },
     ],
   },
   {
