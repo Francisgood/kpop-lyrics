@@ -15,21 +15,14 @@ interface Props {
 type Sub = { en: string; es: string; href: string };
 type NavItem = { en: string; es: string; href: string; subs?: Sub[] };
 
-// Big TMZ-style categories, ordered by what we're leading with: the arcade,
-// learning (slang / dance / quizzes), concert giveaways, the live plushie shop,
-// then news. Each points at its section; `subs` deep-link into its parts.
+// Big TMZ-style categories in priority order: the arcade, concert giveaways, the
+// live plushie shop, then news. Each points at its section; `subs` deep-link into
+// its parts. (Slang / dance / quizzes moved to the footer's Learn column, and the
+// arcade tournament is now the marquee CTA above.)
 const NAV: NavItem[] = [
   // Arcade is a separate subdomain app, so this href is absolute (rendered as a
   // plain <a>, not next/link — see the NAV render below).
   { en: "Games", es: "Juegos", href: "https://arcade.aegyoarena.com" },
-  {
-    en: "Learn", es: "Aprende", href: "/korean-slang",
-    subs: [
-      { en: "Slang",   es: "Jerga",   href: "/korean-slang" },
-      { en: "Dance",   es: "Baile",   href: "/teach-dance" },
-      { en: "Quizzes", es: "Quizzes", href: "/quiz" },
-    ],
-  },
   // No per-campaign sub-links: the hub lists whatever is live, so the menu does
   // not need updating every time a campaign opens or closes.
   { en: "Giveaways", es: "Sorteos", href: "/giveaways" },
@@ -125,9 +118,9 @@ export default function HamburgerMenu({ isLoggedIn, displayName, userId }: Props
               </button>
             </div>
 
-            {/* GOT A TIP? — the marquee CTA */}
-            <Link
-              href="/tips"
+            {/* PLAY TOURNAMENT — the marquee CTA (external arcade championship). */}
+            <a
+              href="https://arcade.aegyoarena.com/championship"
               onClick={close}
               style={{
                 display: "block", textAlign: "center", textDecoration: "none",
@@ -138,8 +131,8 @@ export default function HamburgerMenu({ isLoggedIn, displayName, userId }: Props
                 boxShadow: "0 10px 30px rgba(255,111,168,0.28)", marginBottom: 30,
               }}
             >
-              <T en="Got a Tip?" es="¿Tienes un Chisme?" />
-            </Link>
+              <T en="Play Tournament" es="Jugar el Torneo" />
+            </a>
 
             {/* Big category list */}
             <nav style={{ display: "flex", flexDirection: "column", gap: 26, textAlign: "center" }}>

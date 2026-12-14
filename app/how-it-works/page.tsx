@@ -34,8 +34,8 @@ export default function HowItWorksPage() {
             n="01"
             title={{ en: "Earn points", es: "Gana puntos" }}
             body={{
-              en: "Play, dance, learn slang, vote in polls, annotate lyrics. Six ways to bank points, all on the homepage.",
-              es: "Juega, baila, aprende jerga, vota en encuestas, anota letras. Seis formas de sumar puntos, todas en la página principal.",
+              en: "Play, dance, learn slang, vote in polls, annotate lyrics. Lots of ways to bank points, all across the site.",
+              es: "Juega, baila, aprende jerga, vota en encuestas, anota letras. Muchas formas de sumar puntos, por todo el sitio.",
             }}
           />
           <Step
@@ -95,10 +95,10 @@ export default function HowItWorksPage() {
             <T en="Start earning in the Arcade →" es="Empieza a ganar en el Arcade →" />
           </a>
           <Link
-            href="/#earn"
+            href="/#tournament"
             style={{ padding: "14px 28px", borderRadius: 100, border: "1px solid var(--border-strong)", color: "var(--ink)", fontWeight: 700, fontSize: "0.95rem", textDecoration: "none" }}
           >
-            <T en="See the six ways to earn" es="Ver las seis formas de ganar" />
+            <T en="See this month’s tournament" es="Ver el torneo de este mes" />
           </Link>
         </div>
       </section>

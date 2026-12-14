@@ -69,7 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
 
           {/* Footer links */}
-          <div style={{ maxWidth: 1240, margin: "0 auto", padding: "56px 24px 36px", display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 48 }} className="footer-top-grid">
+          <div style={{ maxWidth: 1240, margin: "0 auto", padding: "56px 24px 36px", display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr 1fr", gap: 48 }} className="footer-top-grid">
             <div>
               <Link href="/" style={{ display: "inline-block", marginBottom: 16 }}>
                 <Image src="/images/aegyo-logo-footer.png" alt="Aegyo Arena" width={113} height={34} style={{ height: 34, width: "auto", display: "block" }} />
@@ -92,7 +92,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {/* [label, href, labelEs] — label stays the canonical EN key, labelEs is display-only. */}
             <div>
               <div className="footer-col-title"><T en="Discover" es="Descubre" /></div>
-              {[["How it works", "/how-it-works", "Cómo funciona"], ["Artists", "/artists", "Artistas"], ["Collaborations", "/collabs", "Colaboraciones"], ["Signals", "/news", "Señales"], ["Slang", "/korean-slang", "Jerga"], ["Cities", "/cities", "Ciudades"], ["Events", "/events", "Eventos"], ["Search", "/search", "Buscar"]].map(([label, href, labelEs]) => (
+              {[["How it works", "/how-it-works", "Cómo funciona"], ["Artists", "/artists", "Artistas"], ["Collaborations", "/collabs", "Colaboraciones"], ["Signals", "/news", "Señales"], ["Cities", "/cities", "Ciudades"], ["Events", "/events", "Eventos"], ["Search", "/search", "Buscar"]].map(([label, href, labelEs]) => (
+                <Link key={href} href={href} style={{ display: "block", fontSize: "1rem", fontWeight: 300, color: "var(--ink-dim)", textDecoration: "none", marginBottom: 10 }}>
+                  <T en={label} es={labelEs} />
+                </Link>
+              ))}
+            </div>
+            <div>
+              <div className="footer-col-title"><T en="Learn" es="Aprende" /></div>
+              {[["Slang", "/korean-slang", "Jerga"], ["Dance", "/teach-dance", "Baile"], ["Quizzes", "/quiz", "Quizzes"]].map(([label, href, labelEs]) => (
                 <Link key={href} href={href} style={{ display: "block", fontSize: "1rem", fontWeight: 300, color: "var(--ink-dim)", textDecoration: "none", marginBottom: 10 }}>
                   <T en={label} es={labelEs} />
                 </Link>
@@ -104,7 +112,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <a href="https://arcade.aegyoarena.com" style={{ display: "block", fontSize: "1rem", fontWeight: 700, color: "var(--sakura)", textDecoration: "none", marginBottom: 10 }}>
                 🕹 Arcade
               </a>
-              {[["Quiz", "/quiz", "Quiz"], ["Daebak Rewards", "/", "Daebak Rewards"], ["The Feed", "/feed", "El Feed"], ["BABY-T-S Plushies", "/shop", "Peluches BABY-T-S"], ["Merch", "/merch", "Merch"], ["Leaderboard", "/leaderboard", "Ranking"], ["Tips", "/tips", "Pistas"], ["Giveaways", "/giveaways", "Sorteos"]].map(([label, href, labelEs]) => (
+              {[["Daebak Rewards", "/", "Daebak Rewards"], ["The Feed", "/feed", "El Feed"], ["BABY-T-S Plushies", "/shop", "Peluches BABY-T-S"], ["Merch", "/merch", "Merch"], ["Leaderboard", "/leaderboard", "Ranking"], ["Tips", "/tips", "Pistas"], ["Giveaways", "/giveaways", "Sorteos"]].map(([label, href, labelEs]) => (
                 <Link key={label} href={href} style={{ display: "block", fontSize: "1rem", fontWeight: 300, color: "var(--ink-dim)", textDecoration: "none", marginBottom: 10 }}>
                   <T en={label} es={labelEs} />
                 </Link>

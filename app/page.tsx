@@ -18,76 +18,10 @@ export const metadata: Metadata = {
 /** A localized string. `es` is omitted where the copy is identical in both languages. */
 type L = { en: string; es?: string };
 
-// ── Ways to earn ────────────────────────────────────────────────────────────
-// Every one of these is a live surface on the site or the Arcade subdomain —
-// don't add a row here without a real destination to send people to.
-const EARN: { icon: string; name: L; note: L; href: string; cta: L; external?: boolean }[] = [
-  {
-    icon: "🕹️",
-    name: { en: "Play the Arcade", es: "Juega en el Arcade" },
-    note: {
-      en: "Claw machines, Bias Flap, slang guessing. Every game you play feeds your score on the leaderboard that decides redemption.",
-      es: "Máquinas de garra, Bias Flap, adivina la jerga. Cada partida alimenta tu puntaje en el ranking que decide la redención.",
-    },
-    href: "https://arcade.aegyoarena.com",
-    cta: { en: "Enter the Arcade", es: "Entrar al Arcade" },
-    external: true,
-  },
-  {
-    icon: "💃",
-    name: { en: "Register for a random play dance", es: "Regístrate en un random play dance" },
-    note: {
-      en: "Real meetups in your city — random play dances, fan gatherings, pop-ups. Registering and showing up banks points.",
-      es: "Encuentros reales en tu ciudad — random play dances, reuniones de fans, pop-ups. Registrarte y asistir suma puntos.",
-    },
-    href: "/events",
-    cta: { en: "Find an event near you", es: "Busca un evento cerca" },
-  },
-  {
-    icon: "🧠",
-    name: { en: "Learn slang through memory games", es: "Aprende jerga con juegos de memoria" },
-    note: {
-      en: "Swipe through the Korean slang deck, then take the practice quiz it builds from your cards. Score a perfect 10 and earn 10 points — once a day.",
-      es: "Desliza por el mazo de jerga coreana y haz el quiz de práctica que arma con tus tarjetas. Haz un 10 perfecto y gana 10 puntos — una vez al día.",
-    },
-    href: "/korean-slang",
-    cta: { en: "Open the slang deck", es: "Abrir el mazo de jerga" },
-  },
-  {
-    icon: "🪩",
-    name: { en: "Teach choreography", es: "Enseña coreografía" },
-    note: {
-      en: "Film yourself teaching a K-pop dance, upload the YouTube clip, and earn 10 points — plus 100 more when 10+ fans upvote it.",
-      es: "Grábate enseñando un baile de K-pop, sube el clip de YouTube y gana 10 puntos — más 100 cuando 10+ fans lo voten.",
-    },
-    href: "/teach-dance",
-    cta: { en: "Upload a dance clip", es: "Sube un clip de baile" },
-  },
-  {
-    icon: "👀",
-    name: { en: "Spill a tip or rumor", es: "Suelta una pista o rumor" },
-    note: {
-      en: "Spotted an idol in your city, or heard something? Drop the sighting — photo, video, or link — plus the gossip. The tips we run bank you points.",
-      es: "¿Viste a un idol en tu ciudad o escuchaste algo? Suelta el avistamiento — foto, video o link — y el chisme. Las pistas que publicamos te suman puntos.",
-    },
-    href: "/tips",
-    cta: { en: "Submit a tip", es: "Enviar una pista" },
-  },
-  {
-    icon: "✍️",
-    name: { en: "Annotate lyrics & decode slang", es: "Anota letras y descifra jerga" },
-    note: {
-      en: "Explain a line, add a translation, suggest an edit. Every accepted contribution — and every upvote it earns — banks points.",
-      es: "Explica un verso, agrega una traducción, sugiere una edición. Cada contribución aceptada — y cada voto que recibe — suma puntos.",
-    },
-    href: "/contribute",
-    cta: { en: "See how to contribute", es: "Cómo contribuir" },
-  },
-];
-
-// Card backgrounds for the six earn cards — a gradient stepping from dark pink
-// to magenta pink across the grid (index-matched to EARN).
-const EARN_COLORS = ["#8E1F57", "#A52265", "#BB2574", "#D22882", "#E82B91", "#FF2E9F"];
+// ── Monthly tournament ──────────────────────────────────────────────────────
+// The arcade championship is the homepage's headline earn surface: whoever
+// finishes #1 on points each month wins a real photocard from one of these.
+const TOURNAMENT_ARTISTS = ["BTS", "Stray Kids", "aespa", "LE SSERAFIM"];
 
 // ── Reward tiers ────────────────────────────────────────────────────────────
 // Points redeem at ~$0.02 each, so the point cost tracks each reward's MSRP.
@@ -175,46 +109,42 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Ways to earn ─────────────────────────────────────────────────── */}
-      <section id="earn" style={{ maxWidth: 1060, margin: "0 auto", padding: "56px 24px 10px" }}>
-        <h2 style={{ fontFamily: "var(--serif)", fontSize: "2rem", color: "var(--ink)", margin: "0 0 10px" }}>
-          <T en="Six ways to earn points" es="Seis formas de ganar puntos" />
-        </h2>
-        <p style={{ color: "var(--ink-dim)", fontSize: "1rem", margin: "0 0 30px", lineHeight: 1.65 }}>
-          <T
-            en="All of them are things you’d do anyway. That’s the point."
-            es="Todas son cosas que harías de todos modos. Esa es la idea."
-          />
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
-          {EARN.map((e, i) => {
-            const inner = (
-              <>
-                <div style={{ fontSize: "1.9rem", lineHeight: 1, marginBottom: 12 }} aria-hidden>{e.icon}</div>
-                <div style={{ fontWeight: 800, fontSize: "1.05rem", color: "#fff", marginBottom: 8, lineHeight: 1.3 }}>
-                  <T en={e.name.en} es={e.name.es} />
-                </div>
-                <div style={{ color: "rgba(255,255,255,0.9)", fontSize: "0.92rem", lineHeight: 1.6, marginBottom: 14 }}>
-                  <T en={e.note.en} es={e.note.es} />
-                </div>
-                <div style={{ marginTop: "auto", color: "#fff", fontWeight: 800, fontSize: "0.85rem" }}>
-                  <T en={e.cta.en} es={e.cta.es} /> →
-                </div>
-              </>
-            );
-            const style: React.CSSProperties = {
-              display: "flex", flexDirection: "column", textDecoration: "none",
-              background: EARN_COLORS[i % EARN_COLORS.length], border: "1px solid rgba(255,255,255,0.16)", borderRadius: 16, padding: "24px 24px 22px",
-              boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
-            };
-            // The Arcade is a separate subdomain app, so it gets a plain <a>.
-            return e.external ? (
-              <a key={e.href} href={e.href} style={style}>{inner}</a>
-            ) : (
-              <Link key={e.href} href={e.href} style={style}>{inner}</Link>
-            );
-          })}
-        </div>
+      {/* ── Monthly tournament ───────────────────────────────────────────── */}
+      <section id="tournament" style={{ maxWidth: 1060, margin: "0 auto", padding: "56px 24px 10px" }}>
+        <a
+          href="https://arcade.aegyoarena.com/championship"
+          style={{
+            display: "block", textDecoration: "none", borderRadius: 20, overflow: "hidden",
+            border: "1px solid rgba(255,255,255,0.16)",
+            background:
+              "radial-gradient(120% 90% at 10% 0%, rgba(255,111,168,0.38), rgba(0,0,0,0) 60%), " +
+              "radial-gradient(120% 90% at 100% 100%, rgba(184,160,255,0.34), rgba(0,0,0,0) 58%), #0b0b11",
+            boxShadow: "0 18px 50px rgba(0,0,0,0.35)", padding: "clamp(28px, 5vw, 48px)",
+          }}
+        >
+          <div style={{ fontFamily: "var(--mono)", fontSize: "0.72rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--lavender)", marginBottom: 14 }}>
+            <T en="Monthly Tournament · Live on the Arcade" es="Torneo Mensual · En vivo en el Arcade" />
+          </div>
+          <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(2rem, 5.2vw, 3rem)", fontWeight: 700, color: "#fff", margin: "0 0 16px", lineHeight: 1.1 }}>
+            <T en="Every month, the top gamer wins a real photocard" es="Cada mes, el mejor jugador gana una photocard real" />
+          </h2>
+          <p style={{ color: "rgba(255,255,255,0.9)", fontSize: "1.08rem", lineHeight: 1.7, maxWidth: 640, margin: "0 0 22px" }}>
+            <T
+              en="Climb the championship leaderboard on the Arcade. Whoever finishes #1 on points each month wins a real K-pop photocard — pulled from a mixed box of BTS, Stray Kids, aespa, and LE SSERAFIM. Rankings reset every month, so it’s always a fresh shot at the top."
+              es="Sube en el ranking del campeonato en el Arcade. Quien termine #1 en puntos cada mes gana una photocard real de K-pop — sacada de una caja mixta de BTS, Stray Kids, aespa y LE SSERAFIM. El ranking se reinicia cada mes, así que siempre es una nueva oportunidad de llegar arriba."
+            />
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 28 }}>
+            {TOURNAMENT_ARTISTS.map((a) => (
+              <span key={a} style={{ display: "inline-block", padding: "7px 16px", borderRadius: 100, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.2)", color: "#fff", fontWeight: 700, fontSize: "0.85rem", letterSpacing: "0.02em" }}>
+                {a}
+              </span>
+            ))}
+          </div>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "15px 34px", borderRadius: 100, background: "linear-gradient(90deg, var(--sakura), var(--lavender))", color: "#fff", fontWeight: 900, fontSize: "0.95rem", letterSpacing: "0.02em", textTransform: "uppercase", boxShadow: "0 10px 30px rgba(255,111,168,0.4)" }}>
+            <T en="Play the tournament →" es="Jugar el torneo →" />
+          </span>
+        </a>
       </section>
 
       {/* ── Reward tiers ─────────────────────────────────────────────────── */}
