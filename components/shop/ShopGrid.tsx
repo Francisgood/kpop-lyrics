@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import SmartImage from "@/components/SmartImage";
 import { useLang } from "@/components/LangProvider";
@@ -57,6 +57,17 @@ export default function ShopGrid() {
   const es = lang === "es";
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("featured");
+  // Live remaining stock from the merchant system. Progressive enhancement: if the
+  // fetch fails the cards keep the static production-run numbers.
+  const [live, setLive] = useState<Record<string, number> | null>(null);
+  useEffect(() => {
+    let on = true;
+    fetch("/api/shop/inventory")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (on && d?.available) setLive(d.available as Record<string, number>); })
+      .catch(() => {});
+    return () => { on = false; };
+  }, []);
 
   const visible = useMemo(() => {
     const list = cards().filter((c) => (filter === "all" ? true : filter === "set" ? c.isSet : !c.isSet));
@@ -118,8 +129,9 @@ export default function ShopGrid() {
       {/* Product grid */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(236px, 1fr))", gap: 22 }}>
         {visible.map((c) => {
-          const soldOut = c.stock <= 0;
-          const low = !soldOut && c.stock <= 10;
+          const stock = live?.[c.slug] ?? c.stock;
+          const soldOut = stock <= 0;
+          const low = !soldOut && stock <= 10;
           return (
             <Link
               key={c.slug}
@@ -172,8 +184,8 @@ export default function ShopGrid() {
                   {soldOut
                     ? es ? "Avísame cuando esté disponible" : "Notify me when available"
                     : c.isSet
-                      ? es ? `${c.stock} sets disponibles` : `${c.stock} sets available`
-                      : es ? `${c.stock} de ${STOCK_PER_CHARACTER} disponibles` : `${c.stock} of ${STOCK_PER_CHARACTER} available`}
+                      ? es ? `${stock} sets disponibles` : `${stock} sets available`
+                      : es ? `${stock} de ${STOCK_PER_CHARACTER} disponibles` : `${stock} of ${STOCK_PER_CHARACTER} available`}
                 </div>
               </div>
             </Link>

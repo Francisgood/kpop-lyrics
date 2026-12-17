@@ -4,11 +4,13 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import Link from "next/link";
 import SmartImage from "@/components/SmartImage";
 import { useLang } from "@/components/LangProvider";
+import { collectAttribution, rememberFirstTouch } from "@/lib/attribution";
 
 // Cart for the BABY-T-S drop. Lives in localStorage only — there's no payment
-// processor wired up to this site yet, so checkout ends in a waitlist capture
-// rather than a charge. Swapping that last step for Stripe/Shopify means
-// replacing `CheckoutPanel` below; nothing else in the cart has to change.
+// processor wired up to this site yet, so checkout ends in a no-charge
+// RESERVATION rather than a charge: it holds the shopper's pick and records which
+// site they came from (see /api/orders/reserve). Swapping that last step for
+// Stripe/Shopify means replacing `CheckoutPanel` below; nothing else changes.
 
 export type CartLine = {
   slug: string;
@@ -52,6 +54,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       /* private mode / blocked storage — start empty */
     }
     setHydrated(true);
+    // Snapshot where this shopper arrived from, once, so it survives their
+    // click-through to the reservation form (see lib/attribution).
+    rememberFirstTouch();
   }, []);
 
   useEffect(() => {
@@ -243,25 +248,33 @@ function CheckoutPanel() {
   const { lang } = useLang();
   const es = lang === "es";
   const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
   const [err, setErr] = useState<string | null>(null);
+  const [orderNo, setOrderNo] = useState<string | null>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
     setErr(null);
     try {
-      const res = await fetch("/api/notify-me", {
+      const res = await fetch("/api/orders/reserve", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ product: `checkout-waitlist:${lines.map((l) => l.slug).join("+")}`, email }),
+        body: JSON.stringify({
+          email,
+          name: name.trim() || undefined,
+          items: lines.map((l) => ({ slug: l.slug, qty: l.qty })),
+          attribution: collectAttribution(),
+        }),
       });
-      const d = (await res.json().catch(() => ({}))) as { error?: string };
+      const d = (await res.json().catch(() => ({}))) as { error?: string; orderNumber?: string };
       if (!res.ok) {
         setErr(d.error ?? (es ? "Algo salió mal." : "Something went wrong."));
         setStatus("error");
         return;
       }
+      setOrderNo(d.orderNumber ?? null);
       setStatus("ok");
     } catch {
       setErr(es ? "Revisa tu conexión e inténtalo de nuevo." : "Check your connection and try again.");
@@ -272,12 +285,17 @@ function CheckoutPanel() {
   if (status === "ok") {
     return (
       <div style={{ background: "var(--sakura-light)", border: "1px solid var(--sakura)", borderRadius: 12, padding: "18px 20px" }}>
-        <div style={{ fontWeight: 800, color: "var(--ink)" }}>{es ? "¡Listo! 💜" : "You’re on the list 💜"}</div>
+        <div style={{ fontWeight: 800, color: "var(--ink)" }}>{es ? "¡Reservado! 💜" : "Reserved 💜"}</div>
         <div style={{ color: "var(--ink-dim)", fontSize: "0.88rem", marginTop: 4 }}>
           {es
-            ? "Te avisamos en cuanto abra el pago — tu carrito se queda guardado."
-            : "We’ll email you the moment checkout opens — your cart stays saved."}
+            ? "Guardamos tu selección sin cobrarte nada. Te enviamos un enlace seguro para completar el pedido — revisa tu correo."
+            : "We’ve held your pick — no charge. We’ll email you a secure link to complete the order, so check your inbox."}
         </div>
+        {orderNo && (
+          <div style={{ fontFamily: "var(--mono)", fontSize: "0.8rem", color: "var(--ink)", marginTop: 8 }}>
+            {es ? "Reserva" : "Reservation"} {orderNo}
+          </div>
+        )}
       </div>
     );
   }
@@ -285,13 +303,22 @@ function CheckoutPanel() {
   return (
     <form onSubmit={submit} style={{ background: "var(--surface)", border: "1px solid var(--border-strong)", borderRadius: 12, padding: "18px 20px" }}>
       <div style={{ fontWeight: 800, color: "var(--ink)", fontSize: "0.95rem" }}>
-        {es ? "El pago abre el día del lanzamiento" : "Checkout opens on drop day"}
+        {es ? "Reserva tu selección — sin cobro" : "Reserve your pick — no charge"}
       </div>
       <div style={{ color: "var(--ink-dim)", fontSize: "0.85rem", margin: "6px 0 14px", lineHeight: 1.5 }}>
         {es
-          ? "Deja tu correo y te mandamos el enlace de pago antes que a nadie."
-          : "Leave your email and we’ll send you the checkout link before anyone else."}
+          ? "Guardamos tus babies y te mandamos un enlace seguro para completar el pedido."
+          : "We’ll hold your babies and email you a secure link to complete the order."}
       </div>
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        placeholder={es ? "Tu nombre (opcional)" : "Your name (optional)"}
+        disabled={status === "loading"}
+        aria-label={es ? "Nombre" : "Name"}
+        style={{ width: "100%", padding: "12px 14px", border: "1px solid var(--border-strong)", borderRadius: 8, fontSize: "0.95rem", background: "#fff", color: "#000", boxSizing: "border-box", marginBottom: 8 }}
+      />
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <input
           type="email"
@@ -308,7 +335,7 @@ function CheckoutPanel() {
           disabled={status === "loading"}
           style={{ padding: "12px 20px", borderRadius: 8, border: "none", background: "var(--sakura)", color: "var(--on-accent)", fontWeight: 800, fontSize: "0.9rem", cursor: "pointer" }}
         >
-          {status === "loading" ? (es ? "…" : "…") : es ? "Avísame" : "Notify me"}
+          {status === "loading" ? "…" : es ? "Reservar" : "Reserve"}
         </button>
       </div>
       {err && <div style={{ color: "#FF8C9B", fontSize: "0.82rem", marginTop: 10 }}>{err}</div>}
