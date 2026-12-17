@@ -119,6 +119,26 @@ export default function OrdersDashboard() {
     [load],
   );
 
+  const voidOrder = useCallback(
+    async (orderNumber: string) => {
+      if (!confirm(`Void ${orderNumber}? This permanently removes it and restores any committed stock.`)) return;
+      setBusy(true);
+      try {
+        const res = await fetch(`/api/admin/orders?order=${encodeURIComponent(orderNumber)}`, { method: "DELETE", credentials: "same-origin" });
+        if (!res.ok) {
+          const d = await res.json().catch(() => ({}));
+          alert(`Couldn't void: ${d.error ?? res.status}`);
+          return;
+        }
+        setSelected(null);
+        await load();
+      } finally {
+        setBusy(false);
+      }
+    },
+    [load],
+  );
+
   const totalRevenue = useMemo(
     () => orders.filter((o) => !["cancelled", "pending"].includes(o.status)).reduce((n, o) => n + o.totalCents, 0),
     [orders],
@@ -179,7 +199,7 @@ export default function OrdersDashboard() {
           </div>
         </div>
 
-        {selected && <OrderDetail order={selected} busy={busy} onClose={() => setSelected(null)} onAct={act} />}
+        {selected && <OrderDetail order={selected} busy={busy} onClose={() => setSelected(null)} onAct={act} onVoid={voidOrder} />}
       </div>
 
       {/* Inventory */}
@@ -200,7 +220,7 @@ const Td = ({ children, mono }: { children?: React.ReactNode; mono?: boolean }) 
 
 /* ── Order detail ─────────────────────────────────────────────────────────── */
 
-function OrderDetail({ order, busy, onClose, onAct }: { order: Order; busy: boolean; onClose: () => void; onAct: (n: string, a: string, extra?: Record<string, unknown>) => void }) {
+function OrderDetail({ order, busy, onClose, onAct, onVoid }: { order: Order; busy: boolean; onClose: () => void; onAct: (n: string, a: string, extra?: Record<string, unknown>) => void; onVoid: (n: string) => void }) {
   const [tracking, setTracking] = useState(order.trackingNumber ?? "");
   const actions = NEXT_ACTIONS[order.status] ?? [];
 
@@ -267,6 +287,16 @@ function OrderDetail({ order, busy, onClose, onAct }: { order: Order; busy: bool
           </button>
         ))}
         {actions.length === 0 && <span style={{ color: "var(--ink-faint)", fontSize: "0.82rem" }}>No further actions — order is {STATUS_LABEL[order.status].en.toLowerCase()}.</span>}
+      </div>
+
+      <div style={{ borderTop: "1px solid var(--border)", marginTop: 14, paddingTop: 12 }}>
+        <button
+          disabled={busy}
+          onClick={() => onVoid(order.orderNumber)}
+          style={{ background: "none", border: "none", color: "#E5557A", fontSize: "0.78rem", cursor: "pointer", textDecoration: "underline", padding: 0 }}
+        >
+          Void this order
+        </button>
       </div>
     </aside>
   );

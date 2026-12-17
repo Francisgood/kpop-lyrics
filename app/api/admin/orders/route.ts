@@ -17,6 +17,7 @@ import {
   getInventory,
   getOrder,
   listOrderEvents,
+  deleteOrder,
 } from "@/lib/merch-db";
 import { sendOrderEmail, type EmailStage } from "@/lib/merch-emails";
 import { sendGa4Purchase } from "@/lib/ga4";
@@ -98,6 +99,21 @@ export async function POST(req: NextRequest) {
     }).catch(() => {});
   }
   return NextResponse.json({ ok: true, order });
+}
+
+// DELETE — void an order (a mistake or a test). Restores any committed stock.
+export async function DELETE(req: NextRequest) {
+  if (!(await authedAdmin(req))) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  const url = new URL(req.url);
+  let orderNumber = (url.searchParams.get("order") || "").trim();
+  if (!orderNumber) {
+    const b = await req.json().catch(() => ({} as Record<string, unknown>));
+    orderNumber = String((b as { orderNumber?: string }).orderNumber ?? "").trim();
+  }
+  if (!orderNumber) return NextResponse.json({ error: "order required" }, { status: 400 });
+  const res = await deleteOrder(orderNumber);
+  if (!res.ok) return NextResponse.json({ error: res.error }, { status: res.error === "not_found" ? 404 : 400 });
+  return NextResponse.json({ ok: true });
 }
 
 // PATCH — advance an order through its lifecycle.

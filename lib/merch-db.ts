@@ -467,6 +467,24 @@ export async function availabilityMap(): Promise<Record<string, number>> {
   return out;
 }
 
+// Statuses that currently hold committed stock (committed at `paid`, not yet
+// restocked). Deleting one of these must give the units back first.
+const COMMITTING: OrderStatus[] = ["paid", "packed", "shipped", "delivered", "return_initiated"];
+
+/** Permanently remove an order (a mistake / test). Restores inventory if the
+ *  order still holds a commitment, then deletes it and its events. */
+export async function deleteOrder(orderNumber: string): Promise<{ ok: boolean; error?: string }> {
+  await ensureReady();
+  const order = await getOrder(orderNumber);
+  if (!order) return { ok: false, error: "not_found" };
+  if (COMMITTING.includes(order.status)) {
+    await applyInventory(inventorySkusFor(order.items), "release");
+  }
+  await prisma.$executeRawUnsafe(`DELETE FROM "MerchOrderEvent" WHERE "orderId"=$1`, order.id);
+  await prisma.$executeRawUnsafe(`DELETE FROM "MerchOrder" WHERE "orderNumber"=$1`, orderNumber);
+  return { ok: true };
+}
+
 export async function listOrderEvents(orderId: string) {
   await ensureReady();
   const rows = await prisma.$queryRawUnsafe<Record<string, unknown>[]>(
