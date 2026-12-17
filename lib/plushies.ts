@@ -67,7 +67,7 @@ export const PLUSHIES: Plushie[] = [
     accent: "#3FBF6A",
     hair: { en: "Mint", es: "Menta" },
     body: { en: "Black", es: "Negro" },
-    images: ["/images/plushies/suga-1.png", "/images/plushies/suga-2.png", "/images/plushies/suga-3.png"],
+    images: ["/images/plushies/real/suga-real-front.jpg", "/images/plushies/real/suga-real-side.jpg", "/images/plushies/real/suga-real-back.jpg", "/images/plushies/suga-1.png", "/images/plushies/suga-2.png", "/images/plushies/suga-3.png"],
     stock: STOCK_PER_CHARACTER,
     tagline: { en: "The D that starts it all.", es: "La D con la que todo empieza." },
     blurb: {
@@ -84,7 +84,7 @@ export const PLUSHIES: Plushie[] = [
     accent: "#4A86E8",
     hair: { en: "Lavender", es: "Lavanda" },
     body: { en: "Blue", es: "Azul" },
-    images: ["/images/plushies/rm-1.png", "/images/plushies/rm-2.png", "/images/plushies/rm-3.png", "/images/plushies/rm-4.png"],
+    images: ["/images/plushies/real/rm-real-front.jpg", "/images/plushies/real/rm-real-side.jpg", "/images/plushies/real/rm-real-back.jpg", "/images/plushies/rm-1.png", "/images/plushies/rm-2.png", "/images/plushies/rm-3.png", "/images/plushies/rm-4.png"],
     stock: STOCK_PER_CHARACTER,
     tagline: { en: "The first A.", es: "La primera A." },
     blurb: {
@@ -101,7 +101,7 @@ export const PLUSHIES: Plushie[] = [
     accent: "#FF4FA3",
     hair: { en: "Black", es: "Negro" },
     body: { en: "Pink", es: "Rosa" },
-    images: ["/images/plushies/jin-1.png", "/images/plushies/jin-2.png", "/images/plushies/jin-3.png"],
+    images: ["/images/plushies/real/jin-real-front.jpg", "/images/plushies/real/jin-real-side.jpg", "/images/plushies/real/jin-real-back.jpg", "/images/plushies/jin-1.png", "/images/plushies/jin-2.png", "/images/plushies/jin-3.png"],
     stock: STOCK_PER_CHARACTER,
     tagline: { en: "Pink body, open-mouth grin.", es: "Cuerpo rosa, sonrisa abierta." },
     blurb: {
@@ -118,7 +118,7 @@ export const PLUSHIES: Plushie[] = [
     accent: "#B8A0FF",
     hair: { en: "Blonde", es: "Rubio" },
     body: { en: "Lilac", es: "Lila" },
-    images: ["/images/plushies/jimin-1.png", "/images/plushies/jimin-2.png", "/images/plushies/jimin-3.png", "/images/plushies/jimin-4.png"],
+    images: ["/images/plushies/real/jimin-real-front.jpg", "/images/plushies/real/jimin-real-side.jpg", "/images/plushies/real/jimin-real-back.jpg", "/images/plushies/jimin-1.png", "/images/plushies/jimin-2.png", "/images/plushies/jimin-3.png", "/images/plushies/jimin-4.png"],
     stock: STOCK_PER_CHARACTER,
     tagline: { en: "Blonde on lilac.", es: "Rubio sobre lila." },
     blurb: {
@@ -135,7 +135,7 @@ export const PLUSHIES: Plushie[] = [
     accent: "#D98A3C",
     hair: { en: "Silver", es: "Plateado" },
     body: { en: "Caramel", es: "Caramelo" },
-    images: ["/images/plushies/v-1.png", "/images/plushies/v-2.png", "/images/plushies/v-3.png"],
+    images: ["/images/plushies/real/v-real-front.jpg", "/images/plushies/real/v-real-side.jpg", "/images/plushies/real/v-real-back.jpg", "/images/plushies/v-1.png", "/images/plushies/v-2.png", "/images/plushies/v-3.png"],
     stock: STOCK_PER_CHARACTER,
     tagline: { en: "The second A.", es: "La segunda A." },
     blurb: {
@@ -169,7 +169,7 @@ export const PLUSHIES: Plushie[] = [
     accent: "#FFC53D",
     hair: { en: "Red", es: "Rojo" },
     body: { en: "Yellow", es: "Amarillo" },
-    images: ["/images/plushies/j-hope-1.png", "/images/plushies/j-hope-2.png", "/images/plushies/j-hope-3.png", "/images/plushies/j-hope-4.png"],
+    images: ["/images/plushies/real/j-hope-real-front.jpg", "/images/plushies/real/j-hope-real-side.jpg", "/images/plushies/real/j-hope-real-back.jpg", "/images/plushies/j-hope-1.png", "/images/plushies/j-hope-2.png", "/images/plushies/j-hope-3.png", "/images/plushies/j-hope-4.png"],
     stock: STOCK_PER_CHARACTER,
     tagline: { en: "The exclamation mark.", es: "El signo de exclamación." },
     blurb: {
@@ -182,12 +182,14 @@ export const PLUSHIES: Plushie[] = [
 export const SET_SLUG = "daebak-full-set";
 
 export const SET_IMAGES = [
-  // The clean studio lineup already on the site (all seven in DAEBAK! order),
-  // then the inspection-report shots: front row, side profiles, height check.
+  // Lead with the real inspection-report group shots (all seven in DAEBAK! order,
+  // front row then back row), then the clean studio lineup already on the site.
+  "/images/plushies/real/set-real-front.jpg",
   "/images/redesign/hero-plush.png",
   "/images/plushies/set-1.png",
   "/images/plushies/set-2.png",
   "/images/plushies/set-3.png",
+  "/images/plushies/real/set-real-back.jpg",
 ];
 
 /** The word the seven spell, in order. */
